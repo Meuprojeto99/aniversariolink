@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniversários – calendário partilhado</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#FBF7F2;color:#1E2230;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{max-width:420px;text-align:center}
+  h1{font-size:24px;margin:0 0 8px}
+  p{color:#5B6070;line-height:1.5}
+  a.btn{display:block;background:#1E2230;color:#fff;text-decoration:none;font-weight:700;padding:16px;border-radius:14px;margin:20px 0 10px}
+  small{color:#5B6070}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎂 Calendário partilhado</h1>
+  <p id="msg">Alguém partilhou consigo um calendário de aniversários.</p>
+  <a id="open" class="btn" href="#">Abrir na app Aniversários</a>
+  <small id="hint">Se não abrir, confirme que tem a app Aniversários instalada no telemóvel Android.</small>
+</main>
+<script>
+  // O calendário vai no fragmento (#d=…), que nunca é enviado a nenhum servidor.
+  var d = new URLSearchParams(location.hash.slice(1)).get('d');
+  var open = document.getElementById('open');
+  if (!d) {
+    document.getElementById('msg').textContent = 'Este link não tem nenhum calendário. Peça a quem o enviou para o partilhar de novo.';
+    open.style.display = 'none';
+  } else {
+    var target = 'aniversarios://importar#d=' + d;
+    open.href = target;
+    // Abre a app automaticamente; o botão fica como alternativa
+    setTimeout(function () { location.href = target; }, 300);
+  }
+</script>
+</body>
+</html>
